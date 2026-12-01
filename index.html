@@ -831,7 +831,7 @@
 
     <div id="signInScreen" class="sign-in-container hidden">
         <div class="sign-in-card">
-            <div class="sign-in-title">🏗️ Facilities Companion</div>
+            <div class="sign-in-title">ðï¸ Facilities Companion</div>
             <div class="sign-in-subtitle">Request and approve facility changes</div>
             <button class="sign-in-btn" onclick="doSignIn()">Sign in with Microsoft 365</button>
             <div class="sign-in-divider">or</div>
@@ -848,7 +848,7 @@
         <!-- SIDEBAR -->
         <div class="sidebar">
             <div class="sidebar-header">
-                <div class="sidebar-title">🏗️ Facilities</div>
+                <div class="sidebar-title">ðï¸ Facilities</div>
                 <div class="sidebar-subtitle">Companion</div>
             </div>
 
@@ -861,11 +861,11 @@
             <div class="nav-section">
                 <div class="nav-section-title">Main</div>
                 <button class="nav-button active" onclick="showPage('dashboard')">
-                    <span class="nav-icon">📊</span>
+                    <span class="nav-icon">ð</span>
                     <span>Dashboard</span>
                 </button>
                 <button class="nav-button" onclick="showPage('myRequests')">
-                    <span class="nav-icon">📝</span>
+                    <span class="nav-icon">ð</span>
                     <span>My Requests</span>
                 </button>
             </div>
@@ -874,7 +874,7 @@
             <div class="nav-section" id="requesterNavSection">
                 <div class="nav-section-title">Actions</div>
                 <button class="nav-button" onclick="showPage('submitRequest')">
-                    <span class="nav-icon">➕</span>
+                    <span class="nav-icon">â</span>
                     <span>New Request</span>
                 </button>
             </div>
@@ -883,11 +883,11 @@
             <div class="nav-section" id="mgmtNavSection" style="display: none;">
                 <div class="nav-section-title">Management</div>
                 <button class="nav-button" onclick="showPage('approvals')">
-                    <span class="nav-icon">✅</span>
+                    <span class="nav-icon">â</span>
                     <span>Approvals</span>
                 </button>
                 <button class="nav-button" onclick="showPage('allRequests')">
-                    <span class="nav-icon">📋</span>
+                    <span class="nav-icon">ð</span>
                     <span>All Requests</span>
                 </button>
             </div>
@@ -906,7 +906,7 @@
 
                 <div class="action-bar">
                     <button class="btn btn-primary" onclick="showPage('submitRequest')" id="newRequestBtn">
-                        <span>➕</span> New Request
+                        <span>â</span> New Request
                     </button>
                 </div>
 
@@ -1008,7 +1008,7 @@
                                 <input type="number" class="form-input" id="labourInput" placeholder="e.g., 2.5" step="0.5" min="0" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label required">Estimated Cost (£)</label>
+                                <label class="form-label required">Estimated Cost (Â£)</label>
                                 <input type="number" class="form-input" id="costInput" placeholder="e.g., 1200" step="0.01" min="0" required>
                             </div>
                         </div>
@@ -1092,7 +1092,7 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         <span id="requestDetailTitle"></span>
-                        <button class="modal-close" onclick="closeRequestDetail()">✕</button>
+                        <button class="modal-close" onclick="closeRequestDetail()">â</button>
                     </div>
                     <div id="requestDetailContent"></div>
                 </div>
@@ -1164,7 +1164,8 @@
             'alec.hodson@completechildcare.co.uk': { name: 'Alec Hodson', role: 'Group Chief Executive', title: 'CEO', canViewDashboard: true, isApprover: true },
             'pav.bilkhu@completechildcare.co.uk': { name: 'Pav Bilkhu', role: 'Area Manager', title: 'Area Manager', canViewDashboard: true, zone: 'BlueWater' },
             'leanne.maynard@completechildcare.co.uk': { name: 'Leanne Maynard', role: 'Area Manager', title: 'Area Manager', canViewDashboard: true, zone: 'Greenwood' },
-            'louise.medley@completechildcare.co.uk': { name: 'Louise Medley', role: 'Operations Manager', title: 'Operations Manager', canViewDashboard: true }
+            'louise.medley@completechildcare.co.uk': { name: 'Louise Medley', role: 'Operations Manager', title: 'Operations Manager', canViewDashboard: true },
+            'john.dixon@completechildcare.co.uk': { name: 'John Dixon', role: 'HR & ER Specialist', title: 'HR & ER Specialist', canViewDashboard: true },
         };
 
         // ==================== AUTHENTICATION ====================
@@ -1373,7 +1374,7 @@
                 const staff = STAFF_DIRECTORY[email];
                 const option = document.createElement('option');
                 option.value = email;
-                option.textContent = `${staff.name} — ${staff.title}`;
+                option.textContent = `${staff.name} â ${staff.title}`;
                 select.appendChild(option);
             });
         }
@@ -1548,7 +1549,7 @@
                                         <td>${escapeHtml(req.nursery)}</td>
                                         <td><span class="priority-${req.priority}">${req.priority}</span></td>
                                         <td>${renderStatusBadge(req.status)}</td>
-                                        <td>£${req.estimatedCost.toFixed(2)}</td>
+                                        <td>Â£${req.estimatedCost.toFixed(2)}</td>
                                         <td><button class="btn btn-secondary btn-small" onclick="viewRequestDetail('${req.id}')">View</button></td>
                                     </tr>
                                 `).join('')}
@@ -1556,7 +1557,7 @@
                         </table>
                     ` : `
                         <div class="empty-state">
-                            <div class="empty-state-icon">📋</div>
+                            <div class="empty-state-icon">ð</div>
                             <div class="empty-state-title">No requests yet</div>
                             <div class="empty-state-text">Submit a new facility request to get started</div>
                             <button class="btn btn-primary" onclick="showPage('submitRequest')">Create Request</button>
@@ -1621,7 +1622,7 @@
                                             <td><strong>${escapeHtml(req.title)}</strong></td>
                                             <td>${escapeHtml(req.nursery)}</td>
                                             <td><span class="priority-${req.priority}">${req.priority}</span></td>
-                                            <td>£${req.estimatedCost.toFixed(2)}</td>
+                                            <td>Â£${req.estimatedCost.toFixed(2)}</td>
                                             <td>${req.estimatedLabour} days</td>
                                             <td><span class="badge badge-info">Route ${req.approvalRoute}</span></td>
                                             <td>${daysPending >= 5 ? `<span class="badge badge-warning">${daysPending} days</span>` : daysPending}</td>
@@ -1633,7 +1634,7 @@
                         </table>
                     ` : `
                         <div class="empty-state">
-                            <div class="empty-state-icon">✅</div>
+                            <div class="empty-state-icon">â</div>
                             <div class="empty-state-title">All caught up</div>
                             <div class="empty-state-text">No requests awaiting your approval</div>
                         </div>
@@ -1734,9 +1735,9 @@
             if (isApprover && !request.archived) {
                 approvalActions = `
                     <div style="display: flex; gap: 10px; margin-top: 20px;">
-                        <button class="btn btn-primary" onclick="approveRequest('${request.id}')">✓ Approve</button>
-                        <button class="btn btn-warning" onclick="showRevisionForm('${request.id}')" style="background: var(--warning); color: white;">↶ Request Revision</button>
-                        <button class="btn btn-danger" onclick="rejectRequest('${request.id}')">✕ Reject</button>
+                        <button class="btn btn-primary" onclick="approveRequest('${request.id}')">â Approve</button>
+                        <button class="btn btn-warning" onclick="showRevisionForm('${request.id}')" style="background: var(--warning); color: white;">â¶ Request Revision</button>
+                        <button class="btn btn-danger" onclick="rejectRequest('${request.id}')">â Reject</button>
                     </div>
                 `;
             }
@@ -1745,7 +1746,7 @@
             if (isRequestor && isRevisionRequested && !request.archived) {
                 revisionEditLink = `
                     <div class="alert alert-info">
-                        <span class="alert-icon">ℹ️</span>
+                        <span class="alert-icon">â¹ï¸</span>
                         <div>
                             <strong>Revision Requested</strong><br>
                             Please review the feedback below and update your request.
@@ -1779,7 +1780,7 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
                     <div>
                         <div style="font-size: 12px; color: var(--neutral-600); text-transform: uppercase; margin-bottom: 5px;">Estimated Cost</div>
-                        <div style="font-size: 18px; font-weight: 700; color: var(--primary);">£${request.estimatedCost.toFixed(2)}</div>
+                        <div style="font-size: 18px; font-weight: 700; color: var(--primary);">Â£${request.estimatedCost.toFixed(2)}</div>
                     </div>
                     <div>
                         <div style="font-size: 12px; color: var(--neutral-600); text-transform: uppercase; margin-bottom: 5px;">Estimated Labour</div>
@@ -1813,13 +1814,13 @@ ${request.poCode ? `
                             ${request.approvalHistory.map((approval, idx) => `
                                 <div class="timeline-item">
                                     <div class="timeline-dot ${approval.action === 'Approved' ? 'success' : approval.action === 'Rejected' ? 'rejected' : 'pending'}">
-                                        ${approval.action === 'Approved' ? '✓' : approval.action === 'Rejected' ? '✕' : '↶'}
+                                        ${approval.action === 'Approved' ? 'â' : approval.action === 'Rejected' ? 'â' : 'â¶'}
                                     </div>
                                     <div class="timeline-content">
                                         <div class="timeline-title">${escapeHtml(approval.approver.name)} - ${approval.action}</div>
                                         <div class="timeline-meta">${new Date(approval.approvedAt).toLocaleDateString()} at ${new Date(approval.approvedAt).toLocaleTimeString()}</div>
                                         ${approval.approvedLabour ? `<div class="timeline-note">Labour: ${approval.approvedLabour} days (was ${request.estimatedLabour})</div>` : ''}
-                                        ${approval.approvedCost ? `<div class="timeline-note">Cost: £${approval.approvedCost.toFixed(2)} (was £${request.estimatedCost.toFixed(2)})</div>` : ''}
+                                        ${approval.approvedCost ? `<div class="timeline-note">Cost: Â£${approval.approvedCost.toFixed(2)} (was Â£${request.estimatedCost.toFixed(2)})</div>` : ''}
                                         ${approval.notes ? `<div class="timeline-note">${escapeHtml(approval.notes)}</div>` : ''}
                                     </div>
                                 </div>
@@ -2019,7 +2020,7 @@ ${request.poCode ? `
             if (requests.length === 0) {
                 content.innerHTML = `
                     <div class="empty-state">
-                        <div class="empty-state-icon">📋</div>
+                        <div class="empty-state-icon">ð</div>
                         <div class="empty-state-title">No requests found</div>
                         <div class="empty-state-text">Create a new facility request to get started</div>
                         <button class="btn btn-primary" onclick="showPage('submitRequest')">Create Request</button>
@@ -2050,7 +2051,7 @@ ${request.poCode ? `
                                 <td><strong>${escapeHtml(req.title)}</strong></td>
                                 <td>${escapeHtml(req.nursery)}</td>
                                 <td><span class="priority-${req.priority}">${req.priority}</span></td>
-                                <td>£${req.estimatedCost.toFixed(2)}</td>
+                                <td>Â£${req.estimatedCost.toFixed(2)}</td>
                                 <td>${req.estimatedLabour}d</td>
                                 <td>${renderStatusBadge(req.status)}</td>
                                 <td style="font-size: 12px;">${new Date(req.createdAt).toLocaleDateString()}</td>
@@ -2082,7 +2083,7 @@ ${request.poCode ? `
             if (requests.length === 0) {
                 content.innerHTML = `
                     <div class="empty-state">
-                        <div class="empty-state-icon">✅</div>
+                        <div class="empty-state-icon">â</div>
                         <div class="empty-state-title">All caught up</div>
                         <div class="empty-state-text">No requests awaiting your approval</div>
                     </div>
@@ -2110,7 +2111,7 @@ ${request.poCode ? `
                                 <td><strong>${escapeHtml(req.title)}</strong></td>
                                 <td>${escapeHtml(req.nursery)}</td>
                                 <td><span class="priority-${req.priority}">${req.priority}</span></td>
-                                <td>£${req.estimatedCost.toFixed(2)}</td>
+                                <td>Â£${req.estimatedCost.toFixed(2)}</td>
                                 <td>${req.estimatedLabour}d</td>
                                 <td><span class="badge badge-info">Route ${req.approvalRoute}</span></td>
                                 <td style="font-size: 12px;">${new Date(req.createdAt).toLocaleDateString()}</td>
@@ -2129,7 +2130,7 @@ ${request.poCode ? `
             if (requests.length === 0) {
                 content.innerHTML = `
                     <div class="empty-state">
-                        <div class="empty-state-icon">⏳</div>
+                        <div class="empty-state-icon">â³</div>
                         <div class="empty-state-title">No pending requests</div>
                         <div class="empty-state-text">All requests are either awaiting you or have been completed</div>
                     </div>
@@ -2172,7 +2173,7 @@ ${request.poCode ? `
             if (requests.length === 0) {
                 content.innerHTML = `
                     <div class="empty-state">
-                        <div class="empty-state-icon">↶</div>
+                        <div class="empty-state-icon">â¶</div>
                         <div class="empty-state-title">No revisions pending</div>
                         <div class="empty-state-text">All requests are either approved or awaiting approval</div>
                     </div>
@@ -2213,7 +2214,7 @@ ${request.poCode ? `
             if (requests.length === 0) {
                 content.innerHTML = `
                     <div class="empty-state">
-                        <div class="empty-state-icon">✓</div>
+                        <div class="empty-state-icon">â</div>
                         <div class="empty-state-title">No approved requests</div>
                         <div class="empty-state-text">Approved requests will appear here</div>
                     </div>
@@ -2240,7 +2241,7 @@ ${request.poCode ? `
                                 <td><strong>${escapeHtml(req.title)}</strong></td>
                                 <td>${escapeHtml(req.nursery)}</td>
                                 <td>${req.poCode ? `<code>${escapeHtml(req.poCode)}</code>` : '-'}</td>
-                                <td>£${req.estimatedCost.toFixed(2)}</td>
+                                <td>Â£${req.estimatedCost.toFixed(2)}</td>
                                 <td style="font-size: 12px;">${req.approvalHistory.length > 0 ? new Date(req.approvalHistory[req.approvalHistory.length - 1].approvedAt).toLocaleDateString() : '-'}</td>
                                 <td>${req.archived ? '<span class="badge badge-success">Yes</span>' : '-'}</td>
                                 <td><button class="btn btn-secondary btn-small" onclick="viewRequestDetail('${req.id}')">View</button></td>
@@ -2258,7 +2259,7 @@ ${request.poCode ? `
             if (requests.length === 0) {
                 content.innerHTML = `
                     <div class="empty-state">
-                        <div class="empty-state-icon">✕</div>
+                        <div class="empty-state-icon">â</div>
                         <div class="empty-state-title">No rejected requests</div>
                         <div class="empty-state-text">Rejected requests will appear here</div>
                     </div>
@@ -2335,7 +2336,7 @@ ${request.poCode ? `
             if (requests.length === 0) {
                 content.innerHTML = `
                     <div class="empty-state">
-                        <div class="empty-state-icon">🔍</div>
+                        <div class="empty-state-icon">ð</div>
                         <div class="empty-state-title">No requests found</div>
                         <div class="empty-state-text">Try adjusting your filters</div>
                     </div>
@@ -2371,7 +2372,7 @@ ${request.poCode ? `
                                 <td>${escapeHtml(req.nursery)}</td>
                                 <td>${req.zone}</td>
                                 <td><span class="priority-${req.priority}">${req.priority}</span></td>
-                                <td>£${req.estimatedCost.toFixed(2)}</td>
+                                <td>Â£${req.estimatedCost.toFixed(2)}</td>
                                 <td>${req.estimatedLabour}d</td>
                                 <td><span class="badge badge-info">Route ${req.approvalRoute}</span></td>
                                 <td>${renderStatusBadge(req.status)}</td>
