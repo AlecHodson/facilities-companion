@@ -1662,10 +1662,16 @@
             // Determine first approver
             let firstApprover = 'Simon Hasler';
 
+            // Derive zone and nursery code directly from the select element
+            const nurserySelectEl = document.getElementById('nurserySelect');
+            const selectedOption = nurserySelectEl.options[nurserySelectEl.selectedIndex];
+            const nurseryZone = selectedOption.dataset.zone || SESSION.selectedZone || '';
+            const nurseryCode = selectedOption.dataset.code || SESSION.selectedNurseryCode || 'GEN';
+
             const request = {
-                id: 'FAC-' + Date.now() + '-' + SESSION.selectedNurseryCode,
+                id: 'FAC-' + Date.now() + '-' + nurseryCode,
                 nursery: nursery,
-                zone: SESSION.selectedZone,
+                zone: nurseryZone,
                 requestType: document.getElementById('requestTypeSelect').value,
                 category: document.getElementById('categorySelect').value,
                 priority: document.getElementById('prioritySelect').value,
@@ -1673,7 +1679,6 @@
                 description: document.getElementById('descriptionInput').value,
                 estimatedLabour: labour,
                 estimatedCost: cost,
-                assignedContact: document.getElementById('assignedContactSelect').value,
                 attachments: [],
 
                 requestedBy: {
@@ -1970,8 +1975,6 @@ ${request.poCode ? `
             document.getElementById('descriptionInput').value = request.description;
             document.getElementById('labourInput').value = request.estimatedLabour;
             document.getElementById('costInput').value = request.estimatedCost;
-            document.getElementById('assignedContactSelect').value = request.assignedContact;
-
             // Store request ID for update
             document.getElementById('requestForm').dataset.editingRequestId = requestId;
 
